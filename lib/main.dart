@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:belajarflutter/login_page.dart';
+import 'package:belajarflutter/ui/login_page.dart';
 
 void main() {
   runApp(const MyApp());
@@ -11,9 +11,10 @@ class MyApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
-      title: 'Flutter Menu',
+      title: 'Toko Kita',
+      debugShowCheckedModeBanner: false,
       theme: ThemeData(
-        // Menggunakan Material 2 agar warna komponen sesuai screenshot Modul 3.
+        // Material 2 agar konsisten dengan tampilan screenshot Modul 3 & Modul 4
         useMaterial3: false,
         primarySwatch: Colors.blue,
         appBarTheme: const AppBarTheme(

@@ -42,8 +42,8 @@ class _LoginPageState extends State<LoginPage> {
   }
 
   // Menampilkan alert dan mengarahkan pengguna ke halaman tujuan.
-  _showDialog(String pesan, Widget alamat) {
-    return showDialog(
+  void _showDialog(String pesan, Widget alamat) {
+    showDialog(
       context: context,
       builder: (context) {
         return AlertDialog(
