@@ -45,6 +45,23 @@ void main() {
       expect(login.token, 'test_token_123');
       expect(login.userID, 1);
       expect(login.userEmail, 'admin@admin.com');
+      expect(login.message, isNull);
+    });
+
+    test('Login.fromJson parsing test when login fails with String data', () {
+      final json = {
+        'code': 400,
+        'status': false,
+        'data': 'Email tidak ditemukan',
+      };
+
+      final login = Login.fromJson(json);
+      expect(login.code, 400);
+      expect(login.status, false);
+      expect(login.token, isNull);
+      expect(login.userID, isNull);
+      expect(login.userEmail, isNull);
+      expect(login.message, 'Email tidak ditemukan');
     });
 
     test('Registrasi.fromJson parsing test', () {

@@ -13,6 +13,9 @@ class LoginBloc {
       "password": password,
     };
     var response = await Api().post(apiUrl, body);
+    if (response is! Map<String, dynamic>) {
+      throw Exception("Format respons login tidak valid");
+    }
     return Login.fromJson(response);
   }
 }

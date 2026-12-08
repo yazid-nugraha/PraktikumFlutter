@@ -1,0 +1,9 @@
+# Use this workspace to collaborate
+workspace:
+  id: 02c27f18-cb5b-456f-810a-8e02977c561d
+
+localResources:
+  collections:
+    - ../Toko_Kita_Modul_4.postman_collection.json
+  environments:
+    - ../Toko_Kita_Local.postman_environment.json

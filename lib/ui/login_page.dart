@@ -125,7 +125,7 @@ class _LoginPageState extends State<LoginPage> {
         _isLoading = false;
       });
 
-      if (value.code == 200 && value.token != null) {
+      if (value.code == 200 && value.status == true && value.token != null) {
         await UserInfo.setToken(value.token!);
         if (value.userID != null) {
           await UserInfo.setUserID(value.userID!);
@@ -144,8 +144,10 @@ class _LoginPageState extends State<LoginPage> {
           context: context,
           builder: (dialogContext) => AlertDialog(
             title: const Text("Login Gagal"),
-            content: const Text(
-              "Login gagal, silahkan periksa kembali email dan password Anda.",
+            content: Text(
+              value.message != null && value.message!.isNotEmpty
+                  ? value.message!
+                  : "Login gagal, silahkan periksa kembali email dan password Anda.",
             ),
             actions: [
               OutlinedButton(
